@@ -1,0 +1,26 @@
+CREATE DATABASE loja
+
+CREATE TABLE produtos (
+	produtos_id INT primary key auto_increment,
+    nome VARCHAR(100) NOT NULL,
+    categoria VARCHAR(100) NOT NULL,
+	preço DECIMAL(10,2) NOT NULL,
+);
+
+CREATE TABLE clientes (clientes_id INT primary key auto_increment,
+	nome VARCHAR(100) NOT NULL,
+	email VARCHAR(100),
+	data_cadastro DATE
+);
+
+CREATE TABLE vendas ( vendas_id INT primary key auto_increment,
+	produto_id INT NOT NULL,
+	cliente_id INT,
+	quantidade INT NOT NULL,
+	data_venda DATE NOT NULL,
+
+		FOREIGN KEY (produto_id)
+			REFERENCES Produtos(produto_id),
+
+		FOREIGN KEY (cliente_id)
+			REFERENCES Clientes(clientes_id ) );
